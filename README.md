@@ -4,6 +4,41 @@ A **DMX512 library for Go (Golang)** focused on controlling DMX interfaces and l
 
 This project provides a foundation for building **lighting controllers**, **show control software**, **automation systems**, or any application that needs to communicate with **DMX512-compatible devices**.
 
+## Example
+
+```go
+package main
+
+import (
+	"fmt"
+	"main/udmx"
+
+	"github.com/google/gousb"
+)
+
+func main() {
+	// Create the context to keep it as a service
+	ctx := gousb.NewContext()
+	defer ctx.Close()
+	fmt.Println("Looking for a uDMX adapter...")
+	/*
+		This opens the uDMX device, returning the structure.
+	*/
+	device, err := udmx.NewUDMXDevice(nil, nil, ctx)
+	if err != nil {
+		panic(err)
+	}
+	/*
+		For example, we can send data to channel 8 with a value of 125
+	*/
+	if err := device.Set(8, 125); err != nil {
+		panic(err)
+	}
+	fmt.Println("...")
+	fmt.Println("Adapter found. Sending data...")
+}
+```
+
 ## Features
 
 - DMX512 communication from Go.
